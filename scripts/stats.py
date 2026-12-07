@@ -21,7 +21,7 @@ def gql(query):
 base = gql(f'''{{user(login:"{USER}"){{createdAt
   pullRequests{{totalCount}}
   repositoriesContributedTo(includeUserRepositories:true,contributionTypes:[COMMIT,PULL_REQUEST]){{totalCount}}
-  contributionsCollection{{contributionCalendar{{weeks{{contributionDays{{contributionCount date}}}}}}}}}}}}''')
+ }}}}''')
 
 total = commits = private = 0
 now = dt.datetime.now(dt.timezone.utc)
@@ -32,7 +32,6 @@ for year in range(int(base["createdAt"][:4]), now.year + 1):
     commits += c["totalCommitContributions"]
     private += c["restrictedContributionsCount"]
 
-weeks = base["contributionsCollection"]["contributionCalendar"]["weeks"][-22:]
 since = dt.date.fromisoformat(base["createdAt"][:10]).strftime("%b %Y")
 
 GOLD, FG, MUTED, DIM = "#d4a84b", "#e6edf3", "#8b949e", "#6e7681"
@@ -40,28 +39,13 @@ MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 SERIF = "Georgia,'Times New Roman',serif"
 
 
-def shade(n):
-    if n == 0:
-        return '#161b22" stroke="#21262d'
-    for cap, op in ((2, .3), (5, .55), (9, .8)):
-        if n <= cap:
-            return f'{GOLD}" fill-opacity="{op}'
-    return GOLD
-
-
-cells = []
-for wi, w in enumerate(weeks):
-    for d in w["contributionDays"]:
-        di = dt.date.fromisoformat(d["date"]).isoweekday() % 7
-        cells.append(f'<rect x="{610 + wi * 15}" y="{58 + di * 15}" width="11" height="11" rx="2" fill="{shade(d["contributionCount"])}"/>')
-
-stats = [("public commits", commits), ("private contributions", private),
+stats = [("public commits", commits), ("private", private),
          ("pull requests", base["pullRequests"]["totalCount"]),
-         ("repos contributed to", base["repositoriesContributedTo"]["totalCount"])]
+         ("repos", base["repositoriesContributedTo"]["totalCount"])]
 rows = "".join(
-    f'<text x="{340}" y="{78 + i * 26}" font-family="{MONO}" font-size="13" fill="{MUTED}">{k}</text>'
-    f'<text x="{560}" y="{78 + i * 26}" text-anchor="end" font-family="{MONO}" font-size="13" fill="{FG}">{v}</text>'
-    for i, (k, v) in enumerate(stats))
+    f'<text x="{x}" y="112" font-family="{SERIF}" font-size="36" fill="{FG}">{v}</text>'
+    f'<text x="{x + 2}" y="140" font-family="{MONO}" font-size="12" fill="{MUTED}">{k}</text>'
+    for x, (k, v) in zip((360, 520, 680, 840), stats))
 
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="200" viewBox="0 0 1000 200" role="img" aria-label="{total} contributions on GitHub">
 <rect width="1000" height="200" rx="14" fill="#0d1117"/>
@@ -72,9 +56,6 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="200" view
 <text x="48" y="178" font-family="{MONO}" font-size="12" fill="{DIM}">public + private</text>
 <line x1="310" y1="40" x2="310" y2="160" stroke="#21262d"/>
 {rows}
-<line x1="590" y1="40" x2="590" y2="160" stroke="#21262d"/>
-{"".join(cells)}
-<text x="610" y="182" font-family="{MONO}" font-size="11" fill="{DIM}">last 22 weeks</text>
 </svg>'''
 
 out = os.path.join(os.path.dirname(__file__), "..", "assets", "stats.svg")
