@@ -39,11 +39,8 @@ assert out_of_sample, "backtests lie"  # the only rule I never break
 
 ### on github
 
-<p align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=sudhir-yadav28&theme=github_dark" height="165" alt="stats" />
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=sudhir-yadav28&theme=github_dark" height="165" alt="languages" />
-</p>
+<img src="./assets/stats.svg" width="100%" alt="GitHub contributions" />
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=sudhir-yadav28&background=0D1117&border=30363D&stroke=30363D&ring=D4A84B&fire=D4A84B&currStreakNum=E6EDF3&sideNums=E6EDF3&currStreakLabel=D4A84B&sideLabels=8B949E&dates=6E7681" width="70%" alt="streak" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=sudhir-yadav28&theme=github_dark" height="165" alt="languages" />
 </p>
