@@ -37,18 +37,6 @@ assert out_of_sample, "backtests lie"  # the only rule I never break
 </tr>
 </table>
 
-### toolkit
-
-<p>
-  <img src="https://skillicons.dev/icons?i=python,cpp,java,postgres,mysql&theme=dark" height="40" alt="languages" />
-  &nbsp;
-  <img src="https://skillicons.dev/icons?i=pytorch,tensorflow,sklearn&theme=dark" height="40" alt="ml" />
-  &nbsp;
-  <img src="https://skillicons.dev/icons?i=fastapi,django,docker,gcp,git&theme=dark" height="40" alt="systems" />
-</p>
-
-<sub>also: XGBoost · NumPy · Pandas · LangGraph · LangChain · RAG · vLLM · Hugging Face</sub>
-
 ### on github
 
 <p align="center">
